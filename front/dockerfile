@@ -1,0 +1,13 @@
+# Étape de "build" (optionnelle, mais on garde la structure multi-étapes)
+FROM alpine AS builder
+WORKDIR /app
+COPY . .
+
+# Étape finale : Nginx pour servir le site + reverse proxy
+FROM nginx:alpine
+
+# Copier les fichiers statiques générés
+COPY --from=builder /app /usr/share/nginx/html
+
+# Copier la config Nginx personnalisée
+COPY nginx.conf /etc/nginx/nginx.conf
